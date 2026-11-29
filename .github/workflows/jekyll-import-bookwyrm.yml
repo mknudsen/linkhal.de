@@ -5,7 +5,7 @@ on:
     - cron:  '00 23 * * *'
 
 
-name: jekyll-import-goodreads
+name: jekyll-import-bookwyrm
 
 permissions:
   contents: write
@@ -23,13 +23,11 @@ jobs:
       - name: Install dependencies
         run: devbox run -- bundle install
       - name: Run Import Script
-        env:
-          GOODREADS_FEED: ${{ secrets.GOODREADS_FEED }}
         run: |
-          devbox run -- bundle exec jekyll-import rss --source "$GOODREADS_FEED" --tag books
+          devbox run -- bundle exec jekyll-import rss --source "https://bookwyrm.social/user/kndsn/books/read/rss" --tag books
       - name: Commit new content
         run: |
           git config --global user.email "martin.knudsen@gmail.com"
           git config --global user.name "Martin Knudsen"
           git add ./_posts/*
-          git commit -am "new goodreads content" && git push || echo "Nothing to import."
+          git commit -am "new bookwyrm content" && git push || echo "Nothing to import."

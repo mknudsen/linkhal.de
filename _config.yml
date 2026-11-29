@@ -68,5 +68,5 @@ exclude:
    - vendor/cache/
    - vendor/gems/
    - vendor/ruby/
-   - import-goodreads.sh
+   - import-bookwyrm.sh
    - import-letterboxd.sh
